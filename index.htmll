@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خريطة المقاييس التربوية العربية — نموذج أولي</title>
+<style>
+  :root {
+    --bg: #eef2f5; --surface: #ffffff; --ink: #17303b; --muted: #5a6f7a; --line: #cfd9df;
+    --high: #0e6b6b; --high-ink: #ffffff;
+    --mid: #d9a441; --mid-ink: #2b1e00;
+    --low: #d8745a; --low-ink: #2b0d05;
+    --gap-a: #e3e9ed; --gap-b: #d2dbe1; --focus: #1a5fb4;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1c22; --surface: #16282f; --ink: #e6eff3; --muted: #9bb0ba; --line: #2c4350;
+      --high: #2aa5a0; --high-ink: #04201f;
+      --mid: #e0b25a; --mid-ink: #231800;
+      --low: #e58b72; --low-ink: #2b0d05;
+      --gap-a: #1d333c; --gap-b: #24404b; --focus: #7db2f5;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif; line-height: 1.75; font-size: 16px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.55rem; line-height: 1.4; margin: 8px 0 6px; font-weight: 800; }
+  .lede { color: var(--muted); margin: 0 0 14px; max-width: 60ch; }
+  .notice { background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--mid);
+    border-radius: 6px; padding: 10px 14px; font-size: 0.92rem; margin: 0 0 22px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 12px; font-size: 0.88rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .chip { width: 16px; height: 16px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.15); }
+  .chip.high { background: var(--high); } .chip.mid { background: var(--mid); } .chip.low { background: var(--low); }
+  .chip.gap { background: repeating-linear-gradient(135deg, var(--gap-a) 0 4px, var(--gap-b) 4px 8px); }
+  .grid { display: grid; grid-template-columns: 1.15fr repeat(3, 1fr); gap: 6px; }
+  .colhead { font-size: 0.82rem; font-weight: 700; color: var(--muted); text-align: center; padding: 4px 2px 8px; align-self: end; }
+  .rowhead { font-size: 0.9rem; font-weight: 700; display: flex; align-items: center; padding-inline-end: 6px; line-height: 1.4; }
+  .cell { min-height: 64px; border: 1px solid transparent; border-radius: 6px; font: inherit; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 4px; text-align: center; }
+  .cell.high { background: var(--high); color: var(--high-ink); }
+  .cell.mid { background: var(--mid); color: var(--mid-ink); }
+  .cell.low { background: var(--low); color: var(--low-ink); }
+  .cell.gap { background: repeating-linear-gradient(135deg, var(--gap-a) 0 6px, var(--gap-b) 6px 12px); color: var(--muted); font-weight: 500; cursor: default; }
+  .cell .n { font-size: 0.75rem; font-weight: 500; opacity: .9; }
+  .cell[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .cell:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .panel { margin-top: 22px; }
+  .panel h2, .gaps h2 { font-size: 1.15rem; margin: 0 0 10px; }
+  .empty { color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 14px; background: var(--surface); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; }
+  .card h3 { font-size: 1.02rem; line-height: 1.5; margin: 0 0 4px; }
+  .badge { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 1px 9px; border-radius: 99px; margin-bottom: 8px; }
+  .badge.high { background: var(--high); color: var(--high-ink); }
+  .badge.mid { background: var(--mid); color: var(--mid-ink); }
+  .badge.low { background: var(--low); color: var(--low-ink); }
+  dl { margin: 0; display: grid; grid-template-columns: 7.2em 1fr; gap: 4px 10px; font-size: 0.92rem; }
+  dt { color: var(--muted); } dd { margin: 0; }
+  .card a { color: var(--focus); word-break: break-all; }
+  .gaps { margin-top: 30px; } .gaps ul { margin: 0; padding-inline-start: 1.2em; } .gaps li { margin-bottom: 4px; }
+  .foot { margin-top: 30px; font-size: 0.86rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr repeat(3, 0.9fr); gap: 4px; }
+    .rowhead { font-size: 0.8rem; }
+    .cell { font-size: 0.78rem; min-height: 58px; }
+    dl { grid-template-columns: 1fr; gap: 0; } dt { margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>خريطة المقاييس التربوية العربية</h1>
+  <p class="lede">أين تتوافر أدلة سيكومترية على مقاييس عربية للمجال التربوي في السياق السعودي، وأين توجد فجوات؟</p>
+  <p class="notice"><strong>نموذج أولي:</strong> ست مقاييس فقط، استُخرجت بياناتها من ملخصات المصادر ومقتطفاتها، وتصنيف الأدلة مبدئي. تحتاج كل بطاقة إلى مراجعة النص الكامل قبل النشر. والخانة المخططة تعني «لم يُرصد في قاعدتنا بعد»، لا «غير موجود».</p>
+  <div class="legend">
+    <span><i class="chip high"></i> مرتفع: تحقق بنائي + تكافؤ قياس</span>
+    <span><i class="chip mid"></i> متوسط: تحقق بنائي بلا تكافؤ</span>
+    <span><i class="chip low"></i> منخفض: ثبات أو صدق ظاهري</span>
+    <span><i class="chip gap"></i> لم يُرصد بعد</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <section class="panel" aria-live="polite">
+    <h2 id="panel-title">اختاري خانة ملوّنة</h2>
+    <div id="panel"><p class="empty">اضغطي على خانة ملوّنة لعرض المقاييس المتاحة وبطاقتها السيكومترية.</p></div>
+  </section>
+  <section class="gaps"><h2>الفجوات المرصودة في هذا النموذج</h2><ul id="gaps"></ul></section>
+  <p class="foot">معيار التصنيف المقترح قابل للتعديل. لم يُنشر نص أي مفردة من المقاييس. حالة الترخيص «غير موثّقة» حتى يُتحقق منها مع أصحاب المقياس.</p>
+</main>
+<script>
+const GROUPS = ["معلمون", "طلاب المدارس", "طلاب الجامعات"];
+const CONCEPTS = ["ثقافة التقويم","الذكاء الاصطناعي","الفاعلية الذاتية الأكاديمية","الشغف والانخراط","التفكير المستقبلي والتنظيم الذاتي"];
+const LEVEL = { high: "مرتفع", mid: "متوسط", low: "منخفض" };
+const RANK = { high: 3, mid: 2, low: 1 };
+const SCALES = [
+ { name:"مقياس ثقافة التقويم المدمج لمعلمي اللغة الثانية (النسخة العربية)", concept:"ثقافة التقويم", group:"معلمون", level:"mid",
+   type:"معرَّب عن Su & Lee (2024)", sample:"494 معلم لغة في السعودية (332 ذكرًا، 162 أنثى)",
+   evidence:"تحليل عاملي توكيدي ومؤشرات ثبات؛ مطابقة مقاربة للمقياس الأصلي",
+   note:"لم أقرأ ما يفيد بإجراء تكافؤ قياس بين الفئات.",
+   source:"Ali El Deen & Abdelraouf (2026). Journal of Psycholinguistic Research, 55, 33.",
+   link:"https://link.springer.com/article/10.1007/s10936-026-10215-2" },
+ { name:"مقياس الكفاءة المهنية للمعلمين في الذكاء الاصطناعي التوليدي", concept:"الذكاء الاصطناعي", group:"معلمون", level:"mid",
+   type:"مطوَّر (الصياغة بالعربية بالترجمة الأمامية الخلفية)", sample:"648 معلمًا في السعودية (مسح إلكتروني وطني، يناير–أبريل 2026)",
+   evidence:"تقييم البنية العاملية والصدق والثبات في مرحلتين: تطوير المفردات ثم تحقق كمي",
+   note:"العينة غير احتمالية؛ يقرّ المؤلفون بأنها لا تتيح ادعاء التمثيل. لم أقرأ تفاصيل المؤشرات.",
+   source:"الدراسة منشورة على ScienceOpen (بيانات النشر تُستكمل).",
+   link:"https://www.scienceopen.com/document/read?vid=5257bb38-8678-4e36-9ea4-55c9f1bf2d3a" },
+ { name:"مقياس الثقافة بالذكاء الاصطناعي (AILS) — النسخة العربية", concept:"الذكاء الاصطناعي", group:"طلاب الجامعات", level:"mid",
+   type:"معرَّب", sample:"طلاب جامعيون من لبنان والسعودية والمغرب وفلسطين (الحجم يُستكمل)",
+   evidence:"تحليل عاملي توكيدي؛ صلاحية وثبات؛ أول مقياس عربي للثقافة بالذكاء الاصطناعي بحسب الدراسة",
+   note:"العينة متعددة الدول، فالأدلة ليست سعودية خالصة. لم أقرأ ما يفيد بتكافؤ القياس.",
+   source:"DOI: 10.1080/23311908.2024.2395637",
+   link:"https://www.tandfonline.com/doi/full/10.1080/23311908.2024.2395637" },
+ { name:"مقياس الفاعلية الذاتية الأكاديمية (9 مفردات)", concept:"الفاعلية الذاتية الأكاديمية", group:"طلاب الجامعات", level:"high",
+   type:"معرَّب (الترجمة العربية: Al Mohazie وآخرون، جامعة الملك فيصل)", sample:"2131 طالبًا جامعيًا من ست دول عربية، منها السعودية",
+   evidence:"تحليل عاملي توكيدي بعامل واحد؛ ثبات وصدق؛ تكافؤ القياس عبر الجنسين والدول",
+   note:"العينة بكرة الثلج، فهي غير احتمالية.",
+   source:"Scientific Reports (2025). DOI: 10.1038/s41598-025-96896-6",
+   link:"https://www.nature.com/articles/s41598-025-96896-6" },
+ { name:"مقياس الشغف الأكاديمي (النسخة العربية)", concept:"الشغف والانخراط", group:"طلاب الجامعات", level:"high",
+   type:"معرَّب", sample:"402 طالب في جامعة سعودية",
+   evidence:"تحليل عاملي توكيدي ونمذجة معادلات بنائية استكشافية؛ تكافؤ قياس؛ ثبات؛ بنية ثنائية العامل (شغف متناغم وشغف قهري)",
+   note:"عينة من جامعة واحدة؛ الأدلة المحكّية والتقاربية مقترحة لدراسات لاحقة بحسب المؤلفين.",
+   source:"BMC Psychology (2026) — يُتحقق من بيانات النشر.",
+   link:"https://link.springer.com/article/10.1186/s40359-026-05998-x" },
+ { name:"مقياس التنظيم الذاتي ما وراء المعرفي للتفكير المستقبلي في بيئات الذكاء الاصطناعي (MSRFTS)", concept:"التفكير المستقبلي والتنظيم الذاتي", group:"طلاب الجامعات", level:"mid",
+   type:"مطوَّر", sample:"888 طالبة جامعية في السعودية (عينة طبقية عشوائية)",
+   evidence:"تحليل عاملي استكشافي وتوكيدي وتحليل شبكي استكشافي؛ بنية من خمسة عوامل",
+   note:"الطالبات فقط، فلا تُعمَّم النتائج على الطلاب. لم أقرأ ما يفيد بتكافؤ القياس.",
+   source:"AlMuhaysh (2026). Journal of Computer Assisted Learning. DOI: 10.1002/jcal.70175",
+   link:"https://onlinelibrary.wiley.com/doi/10.1002/jcal.70175" }
+];
+
+function cellScales(c, g) { return SCALES.filter(s => s.concept === c && s.group === g); }
+function topLevel(list) { return list.reduce((a, s) => (RANK[s.level] > RANK[a] ? s.level : a), "low"); }
+function esc(t) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+
+const grid = document.getElementById("grid");
+const panel = document.getElementById("panel");
+const panelTitle = document.getElementById("panel-title");
+const gapList = document.getElementById("gaps");
+let activeBtn = null;
+
+function build() {
+  grid.appendChild(Object.assign(document.createElement("div"), { className: "colhead" }));
+  GROUPS.forEach(g => { const h = document.createElement("div"); h.className = "colhead"; h.textContent = g; grid.appendChild(h); });
+  CONCEPTS.forEach(c => {
+    const rh = document.createElement("div"); rh.className = "rowhead"; rh.textContent = c; grid.appendChild(rh);
+    GROUPS.forEach(g => {
+      const list = cellScales(c, g);
+      const btn = document.createElement("button"); btn.type = "button";
+      if (list.length) {
+        const lv = topLevel(list);
+        btn.className = "cell " + lv;
+        btn.innerHTML = "<span>" + LEVEL[lv] + "</span><span class='n'>" + list.length + (list.length === 1 ? " مقياس" : " مقاييس") + "</span>";
+        btn.setAttribute("aria-pressed", "false");
+        btn.addEventListener("click", () => show(c, g, btn));
+      } else {
+        btn.className = "cell gap"; btn.disabled = true;
+        btn.innerHTML = "<span>لم يُرصد</span>";
+        const li = document.createElement("li"); li.textContent = c + " — " + g; gapList.appendChild(li);
+      }
+      grid.appendChild(btn);
+    });
+  });
+}
+
+function show(concept, group, btn) {
+  if (activeBtn) activeBtn.setAttribute("aria-pressed", "false");
+  btn.setAttribute("aria-pressed", "true"); activeBtn = btn;
+  panelTitle.textContent = concept + " — " + group;
+  panel.innerHTML = cellScales(concept, group).map(s =>
+    "<article class='card'><span class='badge " + s.level + "'>أدلة " + LEVEL[s.level] + "</span>" +
+    "<h3>" + esc(s.name) + "</h3><dl>" +
+    "<dt>النوع</dt><dd>" + esc(s.type) + "</dd>" +
+    "<dt>العينة</dt><dd>" + esc(s.sample) + "</dd>" +
+    "<dt>الأدلة</dt><dd>" + esc(s.evidence) + "</dd>" +
+    "<dt>تنبيه</dt><dd>" + esc(s.note) + "</dd>" +
+    "<dt>الترخيص</dt><dd>غير موثّق</dd>" +
+    "<dt>المصدر</dt><dd>" + esc(s.source) + "<br><a href='" + s.link + "' target='_blank' rel='noopener'>فتح المصدر</a></dd>" +
+    "</dl></article>"
+  ).join("");
+  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+build();
+</script>
+</body>
+</html>
